@@ -107,7 +107,14 @@ const getVideoById = asyncHandler(async (req, res) => {
     await User.findByIdAndUpdate(req.user._id, { $addToSet: { watchHistory: videoId } });
   }
 
-  return res.status(200).json(new ApiResponse(200, video, "Video fetched"));
+  // Attach computed subscription fields for the current viewer
+  const videoObj = video.toObject();
+  videoObj.owner.subscriberCount = video.owner.subscribers.length;
+  videoObj.owner.isSubscribed = req.user
+    ? video.owner.subscribers.some((id) => id.toString() === req.user._id.toString())
+    : false;
+
+  return res.status(200).json(new ApiResponse(200, videoObj, "Video fetched"));
 });
 
 const updateVideo = asyncHandler(async (req, res) => {

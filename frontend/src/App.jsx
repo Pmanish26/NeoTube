@@ -14,6 +14,7 @@ import { Channel } from "./pages/Channel";
 import { History } from "./pages/History";
 import { Playlists } from "./pages/Playlists";
 import { NotFound } from "./pages/NotFound";
+import { Subscriptions } from "./pages/Subscriptions";
 
 const App = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -35,6 +36,7 @@ const App = () => {
             <Route path="/upload" element={<ProtectedRoute><Upload /></ProtectedRoute>} />
             <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
             <Route path="/playlists" element={<ProtectedRoute><Playlists /></ProtectedRoute>} />
+            <Route path="/subscriptions" element={<ProtectedRoute><Subscriptions /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
